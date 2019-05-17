@@ -1,5 +1,3 @@
-# NMMSO
-
 ## Introduction
 
 Niching Migratory Multi-Swarm Optimiser (NMMSO) is a multi-modal evolutionary optimiser. Multi-modal means that the optimiser will attempt to find all multiple (at least locally optimal) solutions to a problem. Classifying the optimiser as an evolutionary optimiser simply means than the algorithm belongs to a group algorithms inspired by biological evolution.
