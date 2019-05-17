@@ -21,7 +21,7 @@ We will demonstrate using NMMSO to solve a one-dimensional optimisation problem.
 
 Plotting this function with x in the range [-2, 3] gives:
 
-![1D function.PNG](https://bitbucket.org/repo/9rpAq9/images/2331842136-1D%20function.PNG)
+
 
 This function has two optima (one global and one local).  We can use NMMSO to find these optima.
 
