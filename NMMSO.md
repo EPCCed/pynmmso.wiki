@@ -8,10 +8,13 @@ This documentation relates to the Python implementation of the NMMSO algorithm, 
 
 ## Install pynmmso
 
-The Python implementation of NMMSO requires Python 3 and Numpy (https://www.numpy.org/)
+The Python implementation of NMMSO requires Python 3 and Numpy (https://www.numpy.org/).  
 
-TODO
+You can install `pynmmso` using `pip`:
 
+```
+pip install pynmmso
+```
 
 ## Using NMMSO
 
