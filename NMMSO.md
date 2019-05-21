@@ -6,7 +6,7 @@ The NMMSO algorithm with developed by Jonathan E Fieldsend and published in a pa
 
 This documentation relates to the Python implementation of the NMMSO algorithm, called ```pynmmso```.
 
-## Install NMMSO
+## Install pynmmso
 
 The Python implementation of NMMSO requires Python 3 and Numpy (https://www.numpy.org/)
 
