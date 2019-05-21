@@ -4,7 +4,7 @@ Niching Migratory Multi-Swarm Optimiser (NMMSO) is a multi-modal evolutionary op
 
 The NMMSO algorithm with developed by Jonathan E Fieldsend and published in a paper entitled *Running Up Those Hills: Multi-Modal Search with the Niching Migratory Multi-Swarm Optimiser* (http://hdl.handle.net/10871/15247).
 
-This documentation relates to the Python implementation of the NMMSO algorithm.
+This documentation relates to the Python implementation of the NMMSO algorithm, called ```pynmmso```.
 
 ## Install NMMSO
 
