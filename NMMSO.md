@@ -902,8 +902,8 @@ The following people have contributed to this project:
 * Dr Chris Wood, EPCC, University of Edinburgh
 * Dr Neelofer Banglawala, EPCC, University of Edinburgh
 * Professor Andrew J Millar, Chair of Systems Biology, The University of Edinburgh
-* Kevin
-* others?
+* Dr Kevin Doherty
+* Benjamin J. Wareham
 
 Thanks to the following tools used to produce the graphs on this page:
 
