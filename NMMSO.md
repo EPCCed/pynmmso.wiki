@@ -92,7 +92,7 @@ To demonstrate a two dimensional example we will use the following function whic
 
 This functions looks like:
 
-![2D function.PNG](https://bitbucket.org/repo/9rpAq9/images/3615889175-2D%20function.PNG)
+[[images/2D-function.png]]
 
 This function as four optima (one global and three local).
 
