@@ -50,7 +50,12 @@ class MyProblem:
         return [-2], [3]
 ```
 
-The following code uses NMMSO to solve this problem. The `Nmmso` object is constructed such that each swarm the algorithm creates will have a maximum of 10 particles and algorithm will terminate at the end of the iteration where the number of fitness evaluations exceeds 1000.  When run the algorithm returns a list of objects that contain the location and value for each of the discovered modes.
+The following code uses NMMSO to solve this problem. The `Nmmso` object is constructed 
+with an instance of the problem class. The algorithm is then run and will stop at the 
+end of the iteration where the number of fitness function evaluations exceeds the given 
+amount. When run the algorithm returns a list of objects that contain the location and 
+value for each of the discovered modes.
+
 
 ```
 from pynmmso import Nmmso
