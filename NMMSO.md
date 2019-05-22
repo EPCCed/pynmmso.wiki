@@ -660,7 +660,7 @@ This model has 10 parameters and simulates the concentration of three compounds 
 compounds are labelled M, FC and FN (respectively *frq* mRNA, cytosolic FRQ and nuclear FRQ). Running
 the model with the default parameters to simulate 96 hours produces the following results:
 
-![sbml_simulation.png](https://bitbucket.org/repo/9rpAq9/images/941173885-sbml_simulation.png)
+[[sbml_simulation.png]]
 
 To execute the simulations we will use the Python bindings for libRoadRunner (http://libroadrunner.org/).
 libRoadRunner is a high performance and portable simulation engine for systems and synthetic biology
