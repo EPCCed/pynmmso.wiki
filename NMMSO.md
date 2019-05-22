@@ -51,7 +51,7 @@ class MyProblem:
 The following code uses NMMSO to solve this problem. The `Nmmso` object is constructed such that each swarm the algorithm creates will have a maximum of 10 particles and algorithm will terminate at the end of the iteration where the number of fitness evaluations exceeds 1000.  When run the algorithm returns a list of objects that contain the location and value for each of the discovered modes.
 
 ```
-from nmmso import Nmmso
+from pynmmso import Nmmso
 
 
 class MyProblem:
@@ -119,7 +119,7 @@ class My2DProblem:
 The rest of the code is identical to the 1D case except we now pass `Nmmso` an instance of this the `My2DProblem` class and we have increased the number of allowed evaluations of the fitness function as this is a more complex problem.
 
 ```
-from nmmso import Nmmso
+from pynmmso import Nmmso
 
 
 class My2DProblem:
@@ -209,8 +209,8 @@ will print out various events as the algorithm progresses.
 To use the trace listener create an instance of `TraceListener` and add it `Nmmso` using the `add_listener` method, as show in the following code:
 
 ```
-from nmmso import Nmmso
-from nmmso.listeners import TraceListener
+from pynmmso import Nmmso
+from pynmmso.listeners import TraceListener
 
 
 class MyProblem:
@@ -354,8 +354,8 @@ parameter space.
 The following code shows how this UniformRangeProblem is used:
 
 ```
-from nmmso import Nmmso
-from nmmso.wrappers import UniformRangeProblem
+from pynmmso import Nmmso
+from pynmmso.wrappers import UniformRangeProblem
 
 class MyProblem:
     @staticmethod
@@ -400,7 +400,7 @@ To run a single iteration of the algorithm the `iterate` method of `Nmmso` can b
 For example, the following code iterates through the algorithm and prints the number of particles in each swarm as it goes:
 
 ```
-from nmmso import Nmmso
+from pynmmso import Nmmso
 
 
 class MyProblem:
@@ -490,7 +490,7 @@ If you do not wish to implement most of the functions then it makes sense to inh
 You can do many things with listeners. As an example, here is the code for a listener that records the number of swarms per iteration:
 
 ```
-from nmmso.listeners import BaseListener
+from pynmmso.listeners import BaseListener
 
 
 class MyListener(BaseListener):
@@ -539,8 +539,8 @@ It is possible to use the `ParallelPredictorListener` class to obtain a estimate
 The following code uses a `ParallelPredictorListener` to estimate the possible advantages of parallelism for the 2D example above:
 
 ```
-from nmmso import Nmmso
-from nmmso.listeners import ParallelPredictorListener
+from pynmmso import Nmmso
+from pynmmso.listeners import ParallelPredictorListener
 
 class My2DProblem:
     @staticmethod
@@ -608,8 +608,8 @@ class.
 The following code runs NMMSO using 4 worker processes:
 
 ```
-from nmmso import Nmmso
-from nmmso import MultiprocessorFitnessCaller
+from pynmmso import Nmmso
+from pynmmso import MultiprocessorFitnessCaller
 
 class MyProblem:
     @staticmethod
@@ -644,7 +644,7 @@ that your problem class can be pickled.
 
 ### MPI
 
-TODO
+The MPI implementation is not yet available.  We expect it to be released soon.
 
 ## Using NMMSO on SBML models with libRoadRunner
 
@@ -675,7 +675,7 @@ repeating pattern of interest so we will only use the data from hours 48 to
 import roadrunner
 import numpy as np
 import urllib.request
-from nmmso import Nmmso
+from pynmmso import Nmmso
 
 # Obtain SBML model from Biomodels and populate Road Runner
 model = urllib.request.urlopen('http://www.ebi.ac.uk/biomodels-main/download?mid=BIOMD0000000299')
@@ -759,9 +759,9 @@ The whole code for this example is given below:
 import roadrunner
 import numpy as np
 import urllib.request
-from nmmso import Nmmso
-from nmmso.listeners import TraceListener
-from nmmso.wrappers import UniformRangeProblem
+from pynmmso import Nmmso
+from pynmmso.listeners import TraceListener
+from pynmmso.wrappers import UniformRangeProblem
 
 class SbmlModelProblem:
     def __init__(self, sbml, experimentData):
