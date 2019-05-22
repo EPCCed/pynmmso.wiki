@@ -897,6 +897,9 @@ the `__init__` function. The implementation of the `__getstate__` and
 `__setstate__` functions are required to sure that the Python does not attempt
 to pickle the `libRoadRunner` object.
 
+## Example code
+
+The code for the examples on this user documentation can be found at: https://github.com/EPCCed/pynmmso-examples
 
 ## Credits
 
