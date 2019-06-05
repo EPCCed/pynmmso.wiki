@@ -2,6 +2,10 @@ Python implementation of the Niching Migratory Multi-Swarm Optimser, described i
 
 Please reference this paper if you undertake work utilising this code.
 
+The examples on this page can be obtained from: https://github.com/EPCCed/pynmmso-examples
+
+Code to run benchmark problems using `pynmmso` can be found at: https://github.com/EPCCed/pynmmso-benchmarking
+
 ## Install pynmmso
 
 The Python implementation of NMMSO requires Python 3 and Numpy (https://www.numpy.org/).
