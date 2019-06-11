@@ -918,6 +918,10 @@ The following people have contributed to this project:
 * Dr Kevin Doherty
 * Benjamin J. Wareham
 
+Thanks to the following people for feedback and suggested improvements:
+
+* George De Ath
+
 Thanks to the following tools used to produce the graphs on this page:
 
 * Desmos (https://www.desmos.com)
