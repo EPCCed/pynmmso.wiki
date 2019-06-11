@@ -526,7 +526,7 @@ It is possible to add multiple listeners to an instance of `Nmmso` by calling `a
 
 ## Using parallelism
 
-NMMSO's supports parallel execution using either Python's [Multiprocess](https://pypi.org/project/multiprocess/) model or MPI.  The Multiprocess approach is best if you wish to run on a multicore machine while the MPI approach is best if you wish to run over a cluster of computers.
+NMMSO's supports parallel execution using either Python's [Process-based parallelism](https://docs.python.org/3.4/library/multiprocessing.html) model or MPI.  The process-based approach is best if you wish to run on a multicore machine while the MPI approach is best if you wish to run over a cluster of computers.
 
 NMMSO's parallelism is based on the assumption that the fitness function evaluations dominate the runtime of the algorithm.  This is probably not the case for simple mathematical functions of the type used in the examples above but is very likely to be true for more complex scenarios such as when the fitness function requires executing one or more simulations and comparing the simulations' outputs with experimental data.
 
@@ -603,9 +603,9 @@ With two workers the minimum runtime is 68.41% of the sequential runtime.  With 
 
 Note that in this particular case the fitness function is quick to calculate so in practice adding 2 workers is unlikely to result in any significant performance gain but in cases where the fitness function requires a lot of calculation parallelism may offer some useful advantages.
 
-### Multiprocess
+### Process-based parallelism
 
-To use Python's multiprocess package to implement workers you must pass an instance of `MultiprocessorFitnessCaller` when creating `Nmmso`.  The instance of `MultiprocessorFitnessCaller`
+To use Python's process-based parallelism to implement workers you must pass an instance of `MultiprocessorFitnessCaller` when creating `Nmmso`.  The instance of `MultiprocessorFitnessCaller`
 is created with an argument that specifies the number of workers to create. When you are finished
 with `Nmmso` you must called the `finish` function your instance of the `MultiprocessorFitnessCaller`
 class.
@@ -644,12 +644,12 @@ if __name__ == "__main__":
 
 #### Pickling the problem class
 
-When using multiprocess the instance of the problem class will be send to the worker processes. To send the instance to the workers it will be serialised using Pythons pickle functionality.  It is up to you to ensure 
+When using process-based parallelism the instance of the problem class will be send to the worker processes. To send the instance to the workers it will be serialised using Pythons pickle functionality.  It is up to you to ensure 
 that your problem class can be pickled. 
 
 ### Multiprocess rather than multiprocessing
 
-The `MultiprocessorFitnessCaller` class uses the python [`multiprocess` package](https://pypi.org/project/multiprocess/) rather than the standard python `multiprocessing`.  The `multiprocess` package includes improvements over the
+The `MultiprocessorFitnessCaller` class uses the python [`multiprocess`](https://pypi.org/project/multiprocess/) package rather than the standard python `multiprocessing`.  The `multiprocess` package includes improvements over the
 standard package that, among other things, supports better integration with Jupyter Notebooks on Windows platforms.
 
 ### MPI
