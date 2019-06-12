@@ -6,6 +6,8 @@ The examples on this page can be obtained from: https://github.com/EPCCed/pynmms
 
 Code to run benchmark problems using `pynmmso` can be found at: https://github.com/EPCCed/pynmmso-benchmarking
 
+This work was supported by the Engineering and Physical Sciences Research Council (grant number [EP/N018125/1](https://gow.epsrc.ukri.org/NGBOViewGrant.aspx?GrantRef=EP/N018125/1))
+
 ## Install pynmmso
 
 The Python implementation of NMMSO requires Python 3 and Numpy (https://www.numpy.org/).
