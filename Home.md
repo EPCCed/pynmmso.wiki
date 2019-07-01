@@ -46,7 +46,7 @@ pip install pynmmso
 
 ## Example code
 
-The code for the examples on this user documentation can be found at https://github.com/EPCCed/pynmmso-examples
+The code for the examples in this documentation can be found at https://github.com/EPCCed/pynmmso-examples
 
 
 ## Credits
