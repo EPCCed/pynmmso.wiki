@@ -2,6 +2,7 @@
    - [Introduction](Home#introduction)
    - [Installation](Home#install-pynmmso)
    - [Example code](Home#example-code)
+   - [Bugs](Home#bugs)
    - [Credits](Home#credits)
 * [Basic Usage](Basic-usage)
    - [A 1D example](Basic-usage#a-one-dimensional-example)
