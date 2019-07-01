@@ -1,6 +1,4 @@
-## Using parallelism
-
-NMMSO's supports parallel execution using either Python's [Process-based parallelism](https://docs.python.org/3.4/library/multiprocessing.html) model or MPI.  The process-based approach is best if you wish to run on a multicore machine while the MPI approach is best if you wish to run over a cluster of computers.
+NMMSO's supports parallel execution using Python's [Process-based parallelism](https://docs.python.org/3.4/library/multiprocessing.html) model.  This works if you wish to run either on a multicore machine or to run over a cluster of computers.
 
 NMMSO's parallelism is based on the assumption that the fitness function evaluations dominate the runtime of the algorithm.  This is probably not the case for simple mathematical functions of the type used in the examples above but is very likely to be true for more complex scenarios such as when the fitness function requires executing one or more simulations and comparing the simulations' outputs with experimental data.
 
