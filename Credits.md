@@ -15,7 +15,7 @@ Thanks to the following people for feedback and suggested improvements:
 
 * George De Ath
 
-Thanks to the following tools used to produce the graphs on this page:
+Thanks to the following tools used to produce the graphs on this documentation:
 
 * Desmos (https://www.desmos.com)
 * Academo (https://academo.org/demos/3d-surface-plotter)
