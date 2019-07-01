@@ -1,4 +1,5 @@
 * [Home](.)
+   - installation
 * [Basic Usage](Basic-usage)
 * [General advice for using pynmmso](Advice-for-usage)
 * [Using pynmmso with libRoadRunner & SBML](Using-NMMSO-on-SBML-models-with-libRoadRunner)
