@@ -47,7 +47,9 @@ pip install pynmmso
 
 ## Example code
 
-The code for the examples in this documentation can be found at https://github.com/EPCCed/pynmmso-examples
+The code for the examples in this documentation can be found at https://github.com/EPCCed/pynmmso-examples.
+
+There are also examples showing how to use both the simple fitness caller and the multiprocess fitness caller in a Jupyter notebook.
 
 ## Bugs
 
