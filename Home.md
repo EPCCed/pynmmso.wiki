@@ -4,6 +4,7 @@
    - [Introduction](Home#introduction)
    - [Installation](Home#install-pynmmso)
    - [Example code](Home#example-code)
+   - [Bugs](Home#bugs)
    - [Credits](Home#credits)
 * [Basic Usage](Basic-usage)
    - [A 1D example](Basic-usage#a-one-dimensional-example)
@@ -48,6 +49,9 @@ pip install pynmmso
 
 The code for the examples in this documentation can be found at https://github.com/EPCCed/pynmmso-examples
 
+## Bugs
+
+Bugs can be reported [via Github](https://github.com/EPCCed/pynmmso/issues). We'd also be keen for feedback on this documentation and the examples provided.
 
 ## Credits
 
