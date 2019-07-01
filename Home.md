@@ -1,6 +1,30 @@
 ## Contents
 
-[[_sidebar]]
+* [Home](.)
+   - [Introduction](Home#introduction)
+   - [Installation](Home#install-pynmmso)
+   - [Example code](Home#example-code)
+   - [Credits](Home#credits)
+* [Basic Usage](Basic-usage)
+   - [A 1D example](Basic-usage#a-one-dimensional-example)
+   - [A 2D example](Basic-usage#a-two-dimensional-example)
+* [General advice for using pynmmso](Advice-for-usage)
+   - [Finding minima](Advice-for-usage#finding-mimima)
+   - [Changing the number of fitness evaluations](https://github.com/EPCCed/pynmmso/wiki/Advice-for-usage#the-number-of-fitness-evaluations)
+   - [Using uniform parameter ranges](Advice-for-usage#using-uniform-parameter-ranges)
+   - [Choosing the number of particles per swarm](Advice-for-usage#choosing-the-number-of-particles-per-swarm)
+   - [Stepping through the iterations](Advice-for-usage#stepping-through-the-algorithm-one-iteration-at-a-time)
+* [More advanced topics](More-advanced-topics)
+   - [Arguments to the NMMSO class](More-advanced-topics#arguments-to-nmmso-class)
+   - [Methods of the NMMSO class](More-advanced-topics#methods-of-nmmso-class)
+   - [Attributes of the NMMSO and Swarm classes](More-advanced-topics#attributes-of-the-nmmso-and-swarm-classes)
+* [Using pynmmso with libRoadRunner & SBML](Using-NMMSO-on-SBML-models-with-libRoadRunner)
+* [Advanced: using pynmmso in a parallel environment](Parallelising)
+* [Advanced: using the listener class](https://github.com/EPCCed/pynmmso/wiki/Using-the-listener-class:-tracing-the-algorithm's-progress)
+   - [Tracing the algorithm's progress](Using-the-listener-class#tracing-the-algorithms-progress)
+   - [Writing your own listener class](Using-the-listener-class#writing-your-own-listener-classes)
+
+## Introduction
 
 pynmmso is a python implementation of the Niching Migratory Multi-Swarm Optimser, described in: _“Running Up Those Hills: Multi-Modal Search with the Niching Migratory Multi-Swarm Optimiser”_ by Jonathan E. Fieldsend published in Proceedings of the IEEE Congress on Evolutionary Computation, pages 2593-2600, 2014 (http://hdl.handle.net/10871/15247)
 
