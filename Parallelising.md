@@ -116,8 +116,7 @@ if __name__ == "__main__":
 
 #### Pickling the problem class
 
-When using process-based parallelism the instance of the problem class will be send to the worker processes. To send the instance to the workers it will be serialised using Pythons pickle functionality.  It is up to you to ensure 
-that your problem class can be pickled. 
+When using process-based parallelism the instance of the problem class will be send to the worker processes. To send the instance to the workers it will be serialised using Python's pickle functionality.  It is up to you to ensure that your problem class can be pickled. 
 
 ### Multiprocess rather than multiprocessing
 
