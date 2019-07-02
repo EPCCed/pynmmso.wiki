@@ -21,7 +21,7 @@
    - [Attributes of the NMMSO and Swarm classes](More-advanced-topics#attributes-of-the-nmmso-and-swarm-classes)
 * [Using pynmmso with libRoadRunner & SBML](Using-NMMSO-on-SBML-models-with-libRoadRunner)
 * [Advanced: using pynmmso in a parallel environment](Parallelising)
-* [Advanced: using the listener class](https://github.com/EPCCed/pynmmso/wiki/Using-the-listener-class:-tracing-the-algorithm's-progress)
+* [Advanced: using the listener class](https://github.com/EPCCed/pynmmso/wiki/Using-the-listener-class)
    - [Tracing the algorithm's progress](Using-the-listener-class#tracing-the-algorithms-progress)
    - [Writing your own listener class](Using-the-listener-class#writing-your-own-listener-classes)
 
