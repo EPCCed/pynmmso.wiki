@@ -15,7 +15,7 @@ It is possible to use the `ParallelPredictorListener` class to obtain a estimate
 
 The following code uses a `ParallelPredictorListener` to estimate the possible advantages of parallelism for the 2D example above:
 
-```
+```python
 from pynmmso import Nmmso
 from pynmmso.listeners import ParallelPredictorListener
 
@@ -84,7 +84,8 @@ class.
 
 The following code runs NMMSO using 4 worker processes:
 
-```
+```python
+
 from pynmmso import Nmmso
 from pynmmso import MultiprocessorFitnessCaller
 
@@ -102,11 +103,11 @@ class MyProblem:
 def main():
     number_of_fitness_evaluations = 1000
     num_workers = 4
-    my_multi_processor_fitness_caller = MultiprocessorFitnessCaller(num_workers)
-    nmmso = Nmmso(MyProblem(), fitness_caller=my_multi_processor_fitness_caller)
-    my_result = nmmso.run(number_of_fitness_evaluations)
-    my_multi_processor_fitness_caller.finish()
-
+    
+    with MultiprocessorFitnessCaller(num_workers) as my_multi_processor_fitness_caller:
+        nmmso = Nmmso(MyProblem(), fitness_caller=my_multi_processor_fitness_caller)
+        my_result = nmmso.run(number_of_fitness_evaluations)
+    
     for mode_result in my_result:
         print("Mode at {} has value {}".format(mode_result.location, mode_result.value))
 
