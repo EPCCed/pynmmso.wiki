@@ -22,7 +22,7 @@ parameter space.
 
 The following code shows how this UniformRangeProblem is used:
 
-```
+```python
 from pynmmso import Nmmso
 from pynmmso.wrappers import UniformRangeProblem
 
@@ -68,7 +68,7 @@ To run a single iteration of the algorithm the `iterate` method of `Nmmso` can b
 
 For example, the following code iterates through the algorithm and prints the number of particles in each swarm as it goes:
 
-```
+```python
 from pynmmso import Nmmso
 
 
