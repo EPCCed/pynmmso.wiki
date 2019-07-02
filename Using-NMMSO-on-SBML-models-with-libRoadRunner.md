@@ -21,7 +21,7 @@ produce some fake experiment data. This model can take a while to reach the
 repeating pattern of interest so we will only use the data from hours 48 to
 96 as our fake experiment data.  The following code shows how this is done:
 
-```
+```python
 import roadrunner
 import numpy as np
 import urllib.request
@@ -51,7 +51,7 @@ compares the results to the experiment data and returns the score.
 
 The following implementation of a problem class achieves this:
 
-```
+```python
 class SbmlModelProblem:
     def __init__(self, sbml, experimentData):
         self.sbml = sbml
@@ -105,7 +105,7 @@ is an order of magnitude larger than the range of some other parameters.
 
 The whole code for this example is given below:
 
-```
+```python
 import roadrunner
 import numpy as np
 import urllib.request
