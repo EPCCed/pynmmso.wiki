@@ -41,7 +41,7 @@ The Python implementation of NMMSO requires Python 3 and Numpy (https://www.nump
 
 You can install pynmmso using pip:
 
-```
+```python
 pip install pynmmso
 ```
 
