@@ -5,7 +5,7 @@ will print out various events as the algorithm progresses.
 
 To use the trace listener create an instance of `TraceListener` and add it `Nmmso` using the `add_listener` method, as show in the following code:
 
-```
+```python
 from pynmmso import Nmmso
 from pynmmso.listeners import TraceListener
 
@@ -180,7 +180,7 @@ If you do not wish to implement most of the functions then it makes sense to inh
 
 You can do many things with listeners. As an example, here is the code for a listener that records the number of swarms per iteration:
 
-```
+```python
 from pynmmso.listeners import BaseListener
 
 
@@ -200,7 +200,7 @@ class MyListener(BaseListener):
 
 To use this listener it must be added to the `Nmmso` object using the `add_listener` method:
 
-```
+```python
     number_of_fitness_evaluations = 1000
     nmmso = Nmmso(MyProblem())
     nmmso.add_listener(MyListener())
