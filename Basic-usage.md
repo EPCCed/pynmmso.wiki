@@ -2,7 +2,7 @@
 
 We will demonstrate using NMMSO to solve a one-dimensional optimisation problem. The function will we optimise is:
 
--x^4 + x^3 + 3x^2
+-x<sup>4</sup> + x<sup>3</sup> + 3x<sup>2</sup>
 
 Plotting this function with x in the range [-2, 3] gives:
 
@@ -18,7 +18,7 @@ The ```get_bounds``` function takes no arguments and returns two Python lists th
 
 The implementation of our problem in Python is therefore:
 
-```
+```python
 class MyProblem:
     @staticmethod
     def fitness(params):
@@ -37,7 +37,7 @@ amount. When run the algorithm returns a list of objects that contain the locati
 value for each of the discovered modes.
 
 
-```
+```python
 from pynmmso import Nmmso
 
 
@@ -78,7 +78,7 @@ The algorithm has successfully found the two optima of this problem.
 
 To demonstrate a two dimensional example we will use the following function which is the same function as our 1D example but applied to both parameters and the result added together:
 
--x^4 + x^3 + 3x^2 - y^4 + y^3 + 3y^2
+-x<sup>4</sup> + x<sup>3</sup> + 3x<sup>2</sup> - y<sup>4</sup> + y<sup>3</sup> + 3y<sup>2</sup>
 
 This functions looks like:
 
@@ -89,7 +89,7 @@ This function as four optima (one global and three local).
 Our problem class is very similar but the `fitness` function now extracts two parameter values from the given
 array and the `get_bounds` function includes an additional dimension on each of the lists it returns.
 
-```
+```python
 class My2DProblem:
     @staticmethod
     def fitness(params):
@@ -105,7 +105,7 @@ class My2DProblem:
 
 The rest of the code is identical to the 1D case except we now pass `Nmmso` an instance of this the `My2DProblem` class and we have increased the number of allowed evaluations of the fitness function as this is a more complex problem.
 
-```
+```python
 from pynmmso import Nmmso
 
 
