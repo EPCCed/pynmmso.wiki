@@ -1,6 +1,6 @@
 ## Contents
 
-* [pynmmso](.)
+* [Home](.)
    - [Introduction](Home#introduction)
    - [Installation](Home#install-pynmmso)
    - [Example code](Home#example-code)
