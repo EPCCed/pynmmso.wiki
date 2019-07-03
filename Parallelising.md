@@ -1,8 +1,8 @@
-NMMSO's supports parallel execution using Python's [Process-based parallelism](https://docs.python.org/3.4/library/multiprocessing.html) model.  This works if you wish to run either on a multicore machine or to run over a cluster of computers.
+NMMSO's supports parallel execution using Python's [Process-based parallelism](https://docs.python.org/3.4/library/multiprocessing.html) model.  This works if you wish to run pynmmso on a multicore machine (for example, across all 36 cores of a node on [Cirrus](http://www.cirrus.ac.uk)). We're actively working on an MPI implementation that will also work across multiple nodes. 
 
 NMMSO's parallelism is based on the assumption that the fitness function evaluations dominate the runtime of the algorithm.  This is probably not the case for simple mathematical functions of the type used in the examples above but is very likely to be true for more complex scenarios such as when the fitness function requires executing one or more simulations and comparing the simulations' outputs with experimental data.
 
-When either of the parallel approaches in used NMMSO execute some of the fitness function evaluations in parallel. There are two points in the algorithm where parallel fitness function evaluations are possible.  These are:
+When either of the parallel approaches are used NMMSO executes some of the fitness function evaluations in parallel. There are two points in the algorithm where parallel fitness function evaluations are possible.  These are:
 
 * When incrementing the swarms, where there will be a fitness function evaluation for each swarm (up to a configurable maximum number of swarms to evolve (see the `max_evol` parameter of `Nmmso`))
 * When merging swarms, where the mid-point between swarms will be evaluated.
@@ -78,9 +78,7 @@ Note that in this particular case the fitness function is quick to calculate so 
 ### Process-based parallelism
 
 To use Python's process-based parallelism to implement workers you must pass an instance of `MultiprocessorFitnessCaller` when creating `Nmmso`.  The instance of `MultiprocessorFitnessCaller`
-is created with an argument that specifies the number of workers to create. When you are finished
-with `Nmmso` you must called the `finish` function your instance of the `MultiprocessorFitnessCaller`
-class.
+is created with an argument that specifies the number of workers to create. In the example below, we use the `with` construct to define an instance of the `MultiprocessorFitnessCaller` class. (If you do not use the `with` construct, you must call `.finish()` on your instance of `MultiprocessorFitnessCaller`)
 
 The following code runs NMMSO using 4 worker processes:
 
@@ -114,6 +112,25 @@ def main():
 if __name__ == "__main__":
     main()
 ```
+
+If you want to run this on an HPC system with a queuing system, such as PBS, you will need to write an appropriate job submission script. This can be very simple, such as:
+
+```bash
+#!/bin/bash --login
+
+#PBS -N pynmmso
+#PBS -l select=1:ncpus=4
+#PBS -l place=pack
+#PBS -l walltime=00:01:00
+#PBS -A <job code>
+
+cd $PBS_O_WORKDIR
+python my_pynmmso.py &> stdout.txt
+```
+
+This script will run `my_pynmmso.py` on 4 cores of a single node, for a maximum of one hour (the `-A` flag may not be necessary, depending on the cluster you are using). We recommend that you set the number of cores equal to `num_workers` you give to `MultiprocessorFitnessCaller`. For simple multiprocessing, where all jobs are being done on a single node, `select` must always be equal to 1.
+
+
 
 #### Pickling the problem class
 
