@@ -84,7 +84,7 @@ This functions looks like:
 
 [[images/2D-function.png]]
 
-This function as four optima (one global and three local).
+This function has four optima (one global and three local).
 
 Our problem class is very similar but the `fitness` function now extracts two parameter values from the given
 array and the `get_bounds` function includes an additional dimension on each of the lists it returns.
