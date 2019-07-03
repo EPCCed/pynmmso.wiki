@@ -1,6 +1,6 @@
 NMMSO's supports parallel execution using Python's [Process-based parallelism](https://docs.python.org/3.4/library/multiprocessing.html) model.  This works if you wish to run pynmmso on a multicore machine (for example, across all 36 cores of a node on [Cirrus](http://www.cirrus.ac.uk)). We're actively working on an MPI implementation that will also work across multiple nodes. 
 
-NMMSO's parallelism is based on the assumption that the fitness function evaluations dominate the runtime of the algorithm.  This is probably not the case for simple mathematical functions of the type used in the examples above but is very likely to be true for more complex scenarios such as when the fitness function requires executing one or more simulations and comparing the simulations' outputs with experimental data.
+NMMSO's parallelism is based on the assumption that the fitness function evaluations dominate the runtime of the algorithm.  This is probably not the case for simple mathematical functions of the type used in the examples in this documentation but is very likely to be true for more complex scenarios such as when the fitness function requires executing one or more simulations and comparing the simulations' outputs with experimental data.
 
 When either of the parallel approaches are used NMMSO executes some of the fitness function evaluations in parallel. There are two points in the algorithm where parallel fitness function evaluations are possible.  These are:
 
