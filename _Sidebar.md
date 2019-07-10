@@ -18,6 +18,7 @@
    - [Methods of the NMMSO class](More-advanced-topics#methods-of-nmmso-class)
    - [Attributes of the NMMSO and Swarm classes](More-advanced-topics#attributes-of-the-nmmso-and-swarm-classes)
 * [Using pynmmso with libRoadRunner & SBML](Using-NMMSO-on-SBML-models-with-libRoadRunner)
+* [Using pynmmso with Boolean Delay Equation Models](Using-NMMSO-with-Boolean-Delay-Equation-Models
 * [Advanced: using pynmmso in a parallel environment](Parallelising)
 * [Advanced: using the listener class](https://github.com/EPCCed/pynmmso/wiki/Using-the-listener-class)
    - [Tracing the algorithm's progress](Using-the-listener-class#tracing-the-algorithms-progress)
