@@ -193,3 +193,17 @@ def main():
 if __name__ == "__main__":
     main()
 ```
+
+To excute the program use a suitable MPI command such as:
+
+```
+mpirun -n 8 python my_nmmso_code.py
+```
+
+or
+
+```
+mpiexec -n 8 python my_nmmso_code.py
+```
+
+or the appropriate approach for running MPI jobs on your compute cluster of HPC resource.
