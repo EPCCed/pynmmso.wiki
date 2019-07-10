@@ -1,4 +1,4 @@
-NMMSO's supports parallel execution using Python's [Process-based parallelism](https://docs.python.org/3.4/library/multiprocessing.html) model.  This works if you wish to run pynmmso on a multicore machine (for example, across all 36 cores of a node on [Cirrus](http://www.cirrus.ac.uk)). We're actively working on an MPI implementation that will also work across multiple nodes. 
+NMMSO supports parallel execution using Python's [Process-based parallelism](https://docs.python.org/3.4/library/multiprocessing.html) model or [MPI] (https://mpi4py.readthedocs.io). Process-based parallelism works if wish to run `pynmmso` on a multicore machine (for example, across all the cores of a personal computer or laptop). MPI is ideal if when you wish to run `pynmmso` across multiple nodes in a compute cluster.
 
 NMMSO's parallelism is based on the assumption that the fitness function evaluations dominate the runtime of the algorithm.  This is probably not the case for simple mathematical functions of the type used in the examples in this documentation but is very likely to be true for more complex scenarios such as when the fitness function requires executing one or more simulations and comparing the simulations' outputs with experimental data.
 
@@ -80,7 +80,7 @@ Note that in this particular case the fitness function is quick to calculate so 
 To use Python's process-based parallelism to implement workers you must pass an instance of `MultiprocessorFitnessCaller` when creating `Nmmso`.  The instance of `MultiprocessorFitnessCaller`
 is created with an argument that specifies the number of workers to create. In the example below, we use the `with` construct to define an instance of the `MultiprocessorFitnessCaller` class. (If you do not use the `with` construct, you must call `.finish()` on your instance of `MultiprocessorFitnessCaller`)
 
-The following code runs NMMSO using 4 worker processes:
+The following code runs NMMSO using 3 worker processes:
 
 ```python
 
@@ -100,7 +100,7 @@ class MyProblem:
 
 def main():
     number_of_fitness_evaluations = 1000
-    num_workers = 4
+    num_workers = 3
     
     with MultiprocessorFitnessCaller(num_workers) as my_multi_processor_fitness_caller:
         nmmso = Nmmso(MyProblem(), fitness_caller=my_multi_processor_fitness_caller)
@@ -112,6 +112,10 @@ def main():
 if __name__ == "__main__":
     main()
 ```
+
+Note that one of the cores is used for the controlling code so it is best to set the number of workers to be one less than the number of cores on your machine.
+
+#### Using an HPC queuing system
 
 If you want to run this on an HPC system with a queuing system, such as PBS, you will need to write an appropriate job submission script. This can be very simple, such as:
 
@@ -131,7 +135,6 @@ python my_pynmmso.py &> stdout.txt
 This script will run `my_pynmmso.py` on 4 cores of a single node, for a maximum of one hour (the `-A` flag may not be necessary, depending on the cluster you are using). We recommend that you set the number of cores equal to `num_workers` you give to `MultiprocessorFitnessCaller`. For simple multiprocessing, where all jobs are being done on a single node, `select` must always be equal to 1.
 
 
-
 #### Pickling the problem class
 
 When using process-based parallelism the instance of the problem class will be send to the worker processes. To send the instance to the workers it will be serialised using Python's pickle functionality.  It is up to you to ensure that your problem class can be pickled. 
@@ -140,8 +143,53 @@ When using process-based parallelism the instance of the problem class will be s
 
 The `MultiprocessorFitnessCaller` class uses the python [`multiprocess`](https://pypi.org/project/multiprocess/) package rather than the standard python `multiprocessing`.  The `multiprocess` package includes improvements over the standard package that, among other things, supports better integration with Jupyter Notebooks on Windows platforms.
 
-<!--
 ### MPI
 
-The MPI implementation is not yet available.  We expect it to be released soon.
--->
+To use MPI you must first ensure your machine has MPI installed on it and you must also install [`mpi4py`] (https://mpi4py.readthedocs.io).
+
+To use MPI-based parallelism to implement workers you must pass an instance of `MpiFitnessCaller` when creating `Nmmso`.  The instance of `MpiFitnessCaller` is created with an argument that is the MPI `comm` object. In the example below, we use the `with` construct to define an instance of the `MpiFitnessCaller` class. (If you do not use the `with` construct, you must call `.finish()` on your instance of `MpiFitnessCaller`).
+
+The `Nmmso` object must be created and used within the rank 0 process and the `MpiFitnessCaller`'s `run_worker` method must be called for all non-zero rank processes.
+
+The following code runs NMMSO using MPI:
+
+```python
+
+from mpi4py import MPI
+from pynmmso import Nmmso
+from pynmmso.mpi_fitness_caller import MpiFitnessCaller
+
+class MyProblem:
+    @staticmethod
+    def fitness(params):
+        x = params[0]
+        return -x**4 + x**3 + 3 * x**2
+
+    @staticmethod
+    def get_bounds():
+        return [-2], [3]
+
+
+def main():
+
+    comm = MPI.COMM_WORLD
+    rank = comm.Get_rank()
+    
+    my_mpi_fitness_caller = MpiFitnessCaller(comm)
+
+    if 0 == rank:
+        number_of_fitness_evaluations = 1000
+
+        with MpiFitnessCaller(comm) as my_mpi_fitness_caller:
+            nmmso = Nmmso(MyProblem(), fitness_caller=my_mpi_fitness_caller)
+            my_result = nmmso.run(number_of_fitness_evaluations)
+            
+        for mode_result in my_result:
+            print("Mode at {} has value {}".format(mode_result.location, mode_result.value))
+    else:
+        my_mpi_fitness_caller.run_worker()   
+
+
+if __name__ == "__main__":
+    main()
+```
