@@ -1,4 +1,4 @@
-NMMSO supports parallel execution using Python's [Process-based parallelism](https://docs.python.org/3.4/library/multiprocessing.html) model or [MPI] (https://mpi4py.readthedocs.io). Process-based parallelism works if wish to run `pynmmso` on a multicore machine (for example, across all the cores of a personal computer or laptop). MPI is ideal if when you wish to run `pynmmso` across multiple nodes in a compute cluster.
+NMMSO supports parallel execution using Python's [Process-based parallelism](https://docs.python.org/3.4/library/multiprocessing.html) model or [MPI](https://mpi4py.readthedocs.io). Process-based parallelism works if wish to run `pynmmso` on a multicore machine (for example, across all the cores of a personal computer or laptop). MPI is ideal if when you wish to run `pynmmso` across multiple nodes in a compute cluster.
 
 NMMSO's parallelism is based on the assumption that the fitness function evaluations dominate the runtime of the algorithm.  This is probably not the case for simple mathematical functions of the type used in the examples in this documentation but is very likely to be true for more complex scenarios such as when the fitness function requires executing one or more simulations and comparing the simulations' outputs with experimental data.
 
@@ -145,7 +145,7 @@ The `MultiprocessorFitnessCaller` class uses the python [`multiprocess`](https:/
 
 ### MPI
 
-To use MPI you must first ensure your machine has MPI installed on it and you must also install [`mpi4py`] (https://mpi4py.readthedocs.io).
+To use MPI you must first ensure your machine has MPI installed on it and you must also install [`mpi4py`](https://mpi4py.readthedocs.io).
 
 To use MPI-based parallelism to implement workers you must pass an instance of `MpiFitnessCaller` when creating `Nmmso`.  The instance of `MpiFitnessCaller` is created with an argument that is the MPI `comm` object. In the example below, we use the `with` construct to define an instance of the `MpiFitnessCaller` class. (If you do not use the `with` construct, you must call `.finish()` on your instance of `MpiFitnessCaller`).
 
